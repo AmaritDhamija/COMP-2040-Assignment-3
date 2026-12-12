@@ -1,6 +1,6 @@
 # Opioid incidents and naloxone in Winnipeg
 
-In Assignment 2, I found that Winnipeg paramedics recorded 4,786 substance use incidents in 2011 and 9,305 in 2025. I wanted to see how much of that change involved opioids and whether naloxone use followed the same pattern. For January to September, opioid incidents rose by 100.6% from 2025 to 2026 and naloxone doses rose by 80.4%.
+In Assignment 2, I found that Winnipeg paramedics recorded 4,786 substance use incidents in 2011 and 9,305 in 2025. I wanted to see how much of that change involved opioids and whether naloxone use followed the same pattern. For January to November, opioid incidents rose by 85.2% from 2025 to 2026 and naloxone doses rose by 74.4%.
 
 ## My questions
 
@@ -17,7 +17,7 @@ I started with the two files from class. Report A was my Assignment 2 dataset. I
 
 I joined the totals by year. That lets me compare trends, but I can't tell which individual incidents involved naloxone.
 
-Both files end on October 16, 2026, so I stopped at September for both years. For the rerun I plan to download updated copies of both files from the City.
+I downloaded both City files on December 11, 2026. The last dispatch date in each was December 10, so I compared January to November in both years. My first comparison ended in September. At that point opioid incidents had just over doubled. With October and November included, the increase came down to 85.2%.
 
 ## Running the notebooks
 
@@ -38,7 +38,7 @@ Open the notebooks in the notebooks folder. Use Restart Kernel and Run All Cells
 
 Download both full CSVs from the links above on the same day. Keep the old files in data/raw/ and save the new ones there as Substance_Use_YYYY-MM-DD.csv and Naloxone_Administrations_YYYY-MM-DD.csv. Use the download date for both names.
 
-In the first code cell of 02-clean.ipynb, change RELEASE from "" to the new date in quotes. The City files include older records, so the notebook reads one pair at a time. Run the notebooks again and check that both years cover the same months. Save and commit the rerun before updating the story.
+In the first code cell of 02-clean.ipynb, change RELEASE from "2026-12-11" to the new date in quotes. The City files include older records, so the notebook reads one pair at a time. Run the notebooks again and check that both years cover the same months. Save and commit the rerun before updating the story.
 
 ## Functions in notebooks/year_helpers.py
 
