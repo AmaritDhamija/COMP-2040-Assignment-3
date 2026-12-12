@@ -1,7 +1,56 @@
-# COMP-2040 Assignment 3 – Check-in 1
+# Opioid incidents and naloxone in Winnipeg
 
-Question: How did recorded opioid-related incidents and naloxone administrations change over time in Winnipeg?
+In Assignment 2, I found that Winnipeg paramedics recorded 4,786 substance use incidents in 2011 and 9,305 in 2025. I wanted to see how much of that change involved opioids and whether naloxone use followed the same pattern. For January to September, opioid incidents rose by 100.6% from 2025 to 2026 and naloxone doses rose by 80.4%.
 
-Inputs: the instructor-provided Report A and Report B CSV.GZ files. These are supplied cleaned datasets, preserved unchanged under data/raw. Original download dates were not supplied.
+## My questions
 
-Run 01-explore.ipynb and 02-clean.ipynb in order from the notebooks directory, with pandas and Jupyter installed. The reusable module is year_helpers.py. The output is data/clean/combined_data.csv. The notebooks use annual totals rather than incident-level matching and exclude incomplete or non-overlapping years.
+1. When did Winnipeg record the most opioid incidents?
+2. Did opioids make up a larger share of all substance use incidents?
+3. Did naloxone doses rise as quickly as opioid incidents?
+
+## Data
+
+I started with the two files from class. Report A was my Assignment 2 dataset. I added Report B for the third question because Report A doesn't say how many doses were given. The course files came without the original download dates.
+
+- [Substance Use](https://data.winnipeg.ca/Fire-and-Paramedic-Service/Substance-Use/6x82-bz5y) records one substance reported by one patient in an incident. I counted each incident once per year, even if it appeared on several rows.
+- [Naloxone Administrations](https://data.winnipeg.ca/Fire-and-Paramedic-Service/Naloxone-Administrations/qd6b-q49i) has one row per patient in an incident. I added the doses because a patient can receive more than one.
+
+I joined the totals by year. That lets me compare trends, but I can't tell which individual incidents involved naloxone.
+
+Both files end on October 16, 2026, so I stopped at September for both years. For the rerun I plan to download updated copies of both files from the City.
+
+## Running the notebooks
+
+From the project folder, run these commands with Python 3.11 or 3.12.
+
+```text
+python -m pip install "pandas>=2,<3" "matplotlib>=3.7,<4" jupyterlab
+python -m jupyter lab
+```
+
+Open the notebooks in the notebooks folder. Use Restart Kernel and Run All Cells for each one in this order.
+
+1. 01-explore.ipynb checks the original files for repeated records and missing months.
+2. 02-clean.ipynb saves the full years and the shorter comparisons in data/clean/.
+3. 03-story.ipynb shows the key numbers and charts.
+
+## Adding new data
+
+Download both full CSVs from the links above on the same day. Keep the old files in data/raw/ and save the new ones there as Substance_Use_YYYY-MM-DD.csv and Naloxone_Administrations_YYYY-MM-DD.csv. Use the download date for both names.
+
+In the first code cell of 02-clean.ipynb, change RELEASE from "" to the new date in quotes. The City files include older records, so the notebook reads one pair at a time. Run the notebooks again and check that both years cover the same months. Save and commit the rerun before updating the story.
+
+## Functions in notebooks/year_helpers.py
+
+| Function | Why I use it |
+| --- | --- |
+| `repeat_count` | Check if a proposed key repeats. |
+| `annual_incidents` | Count distinct incidents per year using the approach from Assignment 2. |
+| `read_city_file` | Standardize City headers and read each dispatch date format. |
+| `compare_keys` | See how much the two releases overlap. |
+| `comparison_window` | Find the common cutoff and select matching months. |
+| `check_months` | Stop if a year or expected month is missing. |
+| `annual_table` | Count incidents, sum doses and check the join. |
+| `save_checked` | Reload each saved file and verify its contents. |
+| `percent_change` | Compare growth relative to each measure's own starting count. |
+| `plot_years` | Keep the two annual charts consistent. |
