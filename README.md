@@ -54,3 +54,9 @@ In the first code cell of 02-clean.ipynb, change RELEASE from "2026-12-11" to th
 | `save_checked` | Reload each saved file and verify its contents. |
 | `percent_change` | Compare growth relative to each measure's own starting count. |
 | `plot_years` | Keep the two annual charts consistent. |
+
+## Peer Review
+
+I reviewed Tioluwani's Toronto Auto Thefts project. I cloned the repository and ran the exploration notebook successfully. I suggested using min() and max() to correctly identify the earliest and latest dates in the dataset.
+
+[My peer review issue](https://github.com/Tioluwanisodipo/COMP-2040-ASSIGNMENT-3-TIOLUWANI/issues/1)
